@@ -1,0 +1,1915 @@
+{
+  "paths": [
+    {
+      "name": "entry to shark",
+      "meters": 586,
+      "steps": 18771,
+      "turns": 16
+    },
+    {
+      "name": "entry to manatee",
+      "meters": 327,
+      "steps": 10460,
+      "turns": 13
+    },
+    {
+      "name": "entry to dolphin",
+      "meters": 215,
+      "steps": 6885,
+      "turns": 4
+    },
+    {
+      "name": "entry to care",
+      "meters": 285,
+      "steps": 9136,
+      "turns": 10
+    },
+    {
+      "name": "entry to dshow",
+      "meters": 330,
+      "steps": 10577,
+      "turns": 12
+    },
+    {
+      "name": "entry to beluga",
+      "meters": 519,
+      "steps": 16626,
+      "turns": 15
+    },
+    {
+      "name": "entry to bshow",
+      "meters": 519,
+      "steps": 16602,
+      "turns": 16
+    },
+    {
+      "name": "entry to bear",
+      "meters": 432,
+      "steps": 13827,
+      "turns": 12
+    },
+    {
+      "name": "entry to penguin",
+      "meters": 389,
+      "steps": 12447,
+      "turns": 16
+    },
+    {
+      "name": "entry to otter",
+      "meters": 346,
+      "steps": 11074,
+      "turns": 14
+    },
+    {
+      "name": "entry to ray",
+      "meters": 315,
+      "steps": 10099,
+      "turns": 8
+    },
+    {
+      "name": "entry to touch",
+      "meters": 292,
+      "steps": 9357,
+      "turns": 5
+    },
+    {
+      "name": "entry to walrus",
+      "meters": 268,
+      "steps": 8590,
+      "turns": 12
+    },
+    {
+      "name": "entry to lion",
+      "meters": 231,
+      "steps": 7390,
+      "turns": 10
+    },
+    {
+      "name": "entry to bird",
+      "meters": 197,
+      "steps": 6292,
+      "turns": 4
+    },
+    {
+      "name": "entry to lshow",
+      "meters": 323,
+      "steps": 10339,
+      "turns": 14
+    },
+    {
+      "name": "shark to entry",
+      "meters": 584,
+      "steps": 18706,
+      "turns": 21
+    },
+    {
+      "name": "shark to manatee",
+      "meters": 300,
+      "steps": 9593,
+      "turns": 12
+    },
+    {
+      "name": "shark to dolphin",
+      "meters": 393,
+      "steps": 12594,
+      "turns": 13
+    },
+    {
+      "name": "shark to care",
+      "meters": 345,
+      "steps": 11038,
+      "turns": 11
+    },
+    {
+      "name": "shark to dshow",
+      "meters": 419,
+      "steps": 13402,
+      "turns": 15
+    },
+    {
+      "name": "shark to beluga",
+      "meters": 115,
+      "steps": 3687,
+      "turns": 7
+    },
+    {
+      "name": "shark to bshow",
+      "meters": 169,
+      "steps": 5412,
+      "turns": 9
+    },
+    {
+      "name": "shark to bear",
+      "meters": 189,
+      "steps": 6058,
+      "turns": 10
+    },
+    {
+      "name": "shark to penguin",
+      "meters": 232,
+      "steps": 7444,
+      "turns": 12
+    },
+    {
+      "name": "shark to otter",
+      "meters": 270,
+      "steps": 8651,
+      "turns": 10
+    },
+    {
+      "name": "shark to ray",
+      "meters": 304,
+      "steps": 9740,
+      "turns": 12
+    },
+    {
+      "name": "shark to touch",
+      "meters": 332,
+      "steps": 10614,
+      "turns": 9
+    },
+    {
+      "name": "shark to walrus",
+      "meters": 369,
+      "steps": 11801,
+      "turns": 13
+    },
+    {
+      "name": "shark to lion",
+      "meters": 399,
+      "steps": 12762,
+      "turns": 17
+    },
+    {
+      "name": "shark to bird",
+      "meters": 452,
+      "steps": 14481,
+      "turns": 19
+    },
+    {
+      "name": "shark to lshow",
+      "meters": 449,
+      "steps": 14384,
+      "turns": 17
+    },
+    {
+      "name": "manatee to entry",
+      "meters": 330,
+      "steps": 10569,
+      "turns": 14
+    },
+    {
+      "name": "manatee to shark",
+      "meters": 298,
+      "steps": 9536,
+      "turns": 16
+    },
+    {
+      "name": "manatee to dolphin",
+      "meters": 138,
+      "steps": 4417,
+      "turns": 5
+    },
+    {
+      "name": "manatee to care",
+      "meters": 87,
+      "steps": 2789,
+      "turns": 5
+    },
+    {
+      "name": "manatee to dshow",
+      "meters": 163,
+      "steps": 5208,
+      "turns": 8
+    },
+    {
+      "name": "manatee to beluga",
+      "meters": 331,
+      "steps": 10591,
+      "turns": 16
+    },
+    {
+      "name": "manatee to bshow",
+      "meters": 384,
+      "steps": 12286,
+      "turns": 19
+    },
+    {
+      "name": "manatee to bear",
+      "meters": 404,
+      "steps": 12940,
+      "turns": 20
+    },
+    {
+      "name": "manatee to penguin",
+      "meters": 379,
+      "steps": 12154,
+      "turns": 22
+    },
+    {
+      "name": "manatee to otter",
+      "meters": 335,
+      "steps": 10732,
+      "turns": 19
+    },
+    {
+      "name": "manatee to ray",
+      "meters": 304,
+      "steps": 9733,
+      "turns": 12
+    },
+    {
+      "name": "manatee to touch",
+      "meters": 280,
+      "steps": 8958,
+      "turns": 11
+    },
+    {
+      "name": "manatee to walrus",
+      "meters": 267,
+      "steps": 8538,
+      "turns": 11
+    },
+    {
+      "name": "manatee to lion",
+      "meters": 253,
+      "steps": 8090,
+      "turns": 9
+    },
+    {
+      "name": "manatee to bird",
+      "meters": 264,
+      "steps": 8442,
+      "turns": 9
+    },
+    {
+      "name": "manatee to lshow",
+      "meters": 332,
+      "steps": 10633,
+      "turns": 13
+    },
+    {
+      "name": "dolphin to entry",
+      "meters": 216,
+      "steps": 6901,
+      "turns": 5
+    },
+    {
+      "name": "dolphin to shark",
+      "meters": 389,
+      "steps": 12446,
+      "turns": 19
+    },
+    {
+      "name": "dolphin to manatee",
+      "meters": 138,
+      "steps": 4411,
+      "turns": 11
+    },
+    {
+      "name": "dolphin to care",
+      "meters": 96,
+      "steps": 3062,
+      "turns": 8
+    },
+    {
+      "name": "dolphin to dshow",
+      "meters": 139,
+      "steps": 4453,
+      "turns": 11
+    },
+    {
+      "name": "dolphin to beluga",
+      "meters": 421,
+      "steps": 13485,
+      "turns": 19
+    },
+    {
+      "name": "dolphin to bshow",
+      "meters": 426,
+      "steps": 13632,
+      "turns": 13
+    },
+    {
+      "name": "dolphin to bear",
+      "meters": 342,
+      "steps": 10940,
+      "turns": 11
+    },
+    {
+      "name": "dolphin to penguin",
+      "meters": 294,
+      "steps": 9430,
+      "turns": 10
+    },
+    {
+      "name": "dolphin to otter",
+      "meters": 255,
+      "steps": 8173,
+      "turns": 11
+    },
+    {
+      "name": "dolphin to ray",
+      "meters": 227,
+      "steps": 7273,
+      "turns": 6
+    },
+    {
+      "name": "dolphin to touch",
+      "meters": 205,
+      "steps": 6548,
+      "turns": 7
+    },
+    {
+      "name": "dolphin to walrus",
+      "meters": 187,
+      "steps": 5989,
+      "turns": 3
+    },
+    {
+      "name": "dolphin to lion",
+      "meters": 171,
+      "steps": 5469,
+      "turns": 5
+    },
+    {
+      "name": "dolphin to bird",
+      "meters": 184,
+      "steps": 5877,
+      "turns": 9
+    },
+    {
+      "name": "dolphin to lshow",
+      "meters": 252,
+      "steps": 8079,
+      "turns": 9
+    },
+    {
+      "name": "care to entry",
+      "meters": 287,
+      "steps": 9192,
+      "turns": 11
+    },
+    {
+      "name": "care to shark",
+      "meters": 340,
+      "steps": 10899,
+      "turns": 16
+    },
+    {
+      "name": "care to manatee",
+      "meters": 85,
+      "steps": 2736,
+      "turns": 7
+    },
+    {
+      "name": "care to dolphin",
+      "meters": 98,
+      "steps": 3132,
+      "turns": 5
+    },
+    {
+      "name": "care to dshow",
+      "meters": 119,
+      "steps": 3827,
+      "turns": 8
+    },
+    {
+      "name": "care to beluga",
+      "meters": 373,
+      "steps": 11954,
+      "turns": 16
+    },
+    {
+      "name": "care to bshow",
+      "meters": 426,
+      "steps": 13649,
+      "turns": 19
+    },
+    {
+      "name": "care to bear",
+      "meters": 383,
+      "steps": 12272,
+      "turns": 12
+    },
+    {
+      "name": "care to penguin",
+      "meters": 340,
+      "steps": 10904,
+      "turns": 18
+    },
+    {
+      "name": "care to otter",
+      "meters": 297,
+      "steps": 9515,
+      "turns": 15
+    },
+    {
+      "name": "care to ray",
+      "meters": 267,
+      "steps": 8535,
+      "turns": 8
+    },
+    {
+      "name": "care to touch",
+      "meters": 243,
+      "steps": 7790,
+      "turns": 8
+    },
+    {
+      "name": "care to walrus",
+      "meters": 228,
+      "steps": 7288,
+      "turns": 7
+    },
+    {
+      "name": "care to lion",
+      "meters": 213,
+      "steps": 6824,
+      "turns": 5
+    },
+    {
+      "name": "care to bird",
+      "meters": 225,
+      "steps": 7219,
+      "turns": 4
+    },
+    {
+      "name": "care to lshow",
+      "meters": 295,
+      "steps": 9445,
+      "turns": 12
+    },
+    {
+      "name": "dshow to entry",
+      "meters": 332,
+      "steps": 10614,
+      "turns": 11
+    },
+    {
+      "name": "dshow to shark",
+      "meters": 417,
+      "steps": 13344,
+      "turns": 19
+    },
+    {
+      "name": "dshow to manatee",
+      "meters": 162,
+      "steps": 5204,
+      "turns": 9
+    },
+    {
+      "name": "dshow to dolphin",
+      "meters": 141,
+      "steps": 4513,
+      "turns": 10
+    },
+    {
+      "name": "dshow to care",
+      "meters": 122,
+      "steps": 3913,
+      "turns": 7
+    },
+    {
+      "name": "dshow to beluga",
+      "meters": 450,
+      "steps": 14400,
+      "turns": 20
+    },
+    {
+      "name": "dshow to bshow",
+      "meters": 503,
+      "steps": 16095,
+      "turns": 23
+    },
+    {
+      "name": "dshow to bear",
+      "meters": 431,
+      "steps": 13810,
+      "turns": 14
+    },
+    {
+      "name": "dshow to penguin",
+      "meters": 389,
+      "steps": 12442,
+      "turns": 20
+    },
+    {
+      "name": "dshow to otter",
+      "meters": 345,
+      "steps": 11036,
+      "turns": 18
+    },
+    {
+      "name": "dshow to ray",
+      "meters": 313,
+      "steps": 10038,
+      "turns": 12
+    },
+    {
+      "name": "dshow to touch",
+      "meters": 290,
+      "steps": 9277,
+      "turns": 12
+    },
+    {
+      "name": "dshow to walrus",
+      "meters": 276,
+      "steps": 8826,
+      "turns": 9
+    },
+    {
+      "name": "dshow to lion",
+      "meters": 261,
+      "steps": 8351,
+      "turns": 8
+    },
+    {
+      "name": "dshow to bird",
+      "meters": 274,
+      "steps": 8768,
+      "turns": 11
+    },
+    {
+      "name": "dshow to lshow",
+      "meters": 341,
+      "steps": 10930,
+      "turns": 15
+    },
+    {
+      "name": "beluga to entry",
+      "meters": 518,
+      "steps": 16570,
+      "turns": 16
+    },
+    {
+      "name": "beluga to shark",
+      "meters": 114,
+      "steps": 3667,
+      "turns": 5
+    },
+    {
+      "name": "beluga to manatee",
+      "meters": 331,
+      "steps": 10608,
+      "turns": 14
+    },
+    {
+      "name": "beluga to dolphin",
+      "meters": 424,
+      "steps": 13581,
+      "turns": 13
+    },
+    {
+      "name": "beluga to care",
+      "meters": 376,
+      "steps": 12053,
+      "turns": 13
+    },
+    {
+      "name": "beluga to dshow",
+      "meters": 450,
+      "steps": 14417,
+      "turns": 17
+    },
+    {
+      "name": "beluga to bshow",
+      "meters": 94,
+      "steps": 2999,
+      "turns": 7
+    },
+    {
+      "name": "beluga to bear",
+      "meters": 124,
+      "steps": 3969,
+      "turns": 8
+    },
+    {
+      "name": "beluga to penguin",
+      "meters": 169,
+      "steps": 5402,
+      "turns": 7
+    },
+    {
+      "name": "beluga to otter",
+      "meters": 205,
+      "steps": 6565,
+      "turns": 6
+    },
+    {
+      "name": "beluga to ray",
+      "meters": 239,
+      "steps": 7656,
+      "turns": 5
+    },
+    {
+      "name": "beluga to touch",
+      "meters": 267,
+      "steps": 8550,
+      "turns": 5
+    },
+    {
+      "name": "beluga to walrus",
+      "meters": 303,
+      "steps": 9697,
+      "turns": 7
+    },
+    {
+      "name": "beluga to lion",
+      "meters": 333,
+      "steps": 10658,
+      "turns": 11
+    },
+    {
+      "name": "beluga to bird",
+      "meters": 389,
+      "steps": 12448,
+      "turns": 15
+    },
+    {
+      "name": "beluga to lshow",
+      "meters": 385,
+      "steps": 12334,
+      "turns": 14
+    },
+    {
+      "name": "bshow to entry",
+      "meters": 518,
+      "steps": 16581,
+      "turns": 17
+    },
+    {
+      "name": "bshow to shark",
+      "meters": 168,
+      "steps": 5393,
+      "turns": 6
+    },
+    {
+      "name": "bshow to manatee",
+      "meters": 385,
+      "steps": 12332,
+      "turns": 15
+    },
+    {
+      "name": "bshow to dolphin",
+      "meters": 429,
+      "steps": 13721,
+      "turns": 13
+    },
+    {
+      "name": "bshow to care",
+      "meters": 430,
+      "steps": 13782,
+      "turns": 15
+    },
+    {
+      "name": "bshow to dshow",
+      "meters": 504,
+      "steps": 16141,
+      "turns": 18
+    },
+    {
+      "name": "bshow to beluga",
+      "meters": 95,
+      "steps": 3031,
+      "turns": 6
+    },
+    {
+      "name": "bshow to bear",
+      "meters": 116,
+      "steps": 3700,
+      "turns": 6
+    },
+    {
+      "name": "bshow to penguin",
+      "meters": 163,
+      "steps": 5235,
+      "turns": 7
+    },
+    {
+      "name": "bshow to otter",
+      "meters": 202,
+      "steps": 6458,
+      "turns": 8
+    },
+    {
+      "name": "bshow to ray",
+      "meters": 236,
+      "steps": 7564,
+      "turns": 7
+    },
+    {
+      "name": "bshow to touch",
+      "meters": 267,
+      "steps": 8536,
+      "turns": 5
+    },
+    {
+      "name": "bshow to walrus",
+      "meters": 305,
+      "steps": 9774,
+      "turns": 7
+    },
+    {
+      "name": "bshow to lion",
+      "meters": 335,
+      "steps": 10735,
+      "turns": 11
+    },
+    {
+      "name": "bshow to bird",
+      "meters": 387,
+      "steps": 12404,
+      "turns": 13
+    },
+    {
+      "name": "bshow to lshow",
+      "meters": 384,
+      "steps": 12288,
+      "turns": 11
+    },
+    {
+      "name": "bear to entry",
+      "meters": 431,
+      "steps": 13800,
+      "turns": 17
+    },
+    {
+      "name": "bear to shark",
+      "meters": 192,
+      "steps": 6152,
+      "turns": 7
+    },
+    {
+      "name": "bear to manatee",
+      "meters": 407,
+      "steps": 13042,
+      "turns": 15
+    },
+    {
+      "name": "bear to dolphin",
+      "meters": 339,
+      "steps": 10864,
+      "turns": 10
+    },
+    {
+      "name": "bear to care",
+      "meters": 382,
+      "steps": 12239,
+      "turns": 14
+    },
+    {
+      "name": "bear to dshow",
+      "meters": 429,
+      "steps": 13745,
+      "turns": 18
+    },
+    {
+      "name": "bear to beluga",
+      "meters": 125,
+      "steps": 4003,
+      "turns": 5
+    },
+    {
+      "name": "bear to bshow",
+      "meters": 115,
+      "steps": 3687,
+      "turns": 10
+    },
+    {
+      "name": "bear to penguin",
+      "meters": 76,
+      "steps": 2432,
+      "turns": 8
+    },
+    {
+      "name": "bear to otter",
+      "meters": 114,
+      "steps": 3652,
+      "turns": 7
+    },
+    {
+      "name": "bear to ray",
+      "meters": 148,
+      "steps": 4749,
+      "turns": 6
+    },
+    {
+      "name": "bear to touch",
+      "meters": 177,
+      "steps": 5679,
+      "turns": 4
+    },
+    {
+      "name": "bear to walrus",
+      "meters": 216,
+      "steps": 6927,
+      "turns": 8
+    },
+    {
+      "name": "bear to lion",
+      "meters": 246,
+      "steps": 7888,
+      "turns": 11
+    },
+    {
+      "name": "bear to bird",
+      "meters": 298,
+      "steps": 9554,
+      "turns": 14
+    },
+    {
+      "name": "bear to lshow",
+      "meters": 296,
+      "steps": 9465,
+      "turns": 12
+    },
+    {
+      "name": "penguin to entry",
+      "meters": 387,
+      "steps": 12396,
+      "turns": 16
+    },
+    {
+      "name": "penguin to shark",
+      "meters": 236,
+      "steps": 7549,
+      "turns": 9
+    },
+    {
+      "name": "penguin to manatee",
+      "meters": 376,
+      "steps": 12054,
+      "turns": 19
+    },
+    {
+      "name": "penguin to dolphin",
+      "meters": 296,
+      "steps": 9475,
+      "turns": 9
+    },
+    {
+      "name": "penguin to care",
+      "meters": 339,
+      "steps": 10851,
+      "turns": 15
+    },
+    {
+      "name": "penguin to dshow",
+      "meters": 385,
+      "steps": 12341,
+      "turns": 17
+    },
+    {
+      "name": "penguin to beluga",
+      "meters": 168,
+      "steps": 5389,
+      "turns": 7
+    },
+    {
+      "name": "penguin to bshow",
+      "meters": 163,
+      "steps": 5223,
+      "turns": 11
+    },
+    {
+      "name": "penguin to bear",
+      "meters": 76,
+      "steps": 2446,
+      "turns": 6
+    },
+    {
+      "name": "penguin to otter",
+      "meters": 69,
+      "steps": 2227,
+      "turns": 6
+    },
+    {
+      "name": "penguin to ray",
+      "meters": 104,
+      "steps": 3330,
+      "turns": 5
+    },
+    {
+      "name": "penguin to touch",
+      "meters": 133,
+      "steps": 4270,
+      "turns": 5
+    },
+    {
+      "name": "penguin to walrus",
+      "meters": 173,
+      "steps": 5539,
+      "turns": 8
+    },
+    {
+      "name": "penguin to lion",
+      "meters": 202,
+      "steps": 6484,
+      "turns": 11
+    },
+    {
+      "name": "penguin to bird",
+      "meters": 255,
+      "steps": 8164,
+      "turns": 12
+    },
+    {
+      "name": "penguin to lshow",
+      "meters": 252,
+      "steps": 8055,
+      "turns": 11
+    },
+    {
+      "name": "otter to entry",
+      "meters": 345,
+      "steps": 11053,
+      "turns": 13
+    },
+    {
+      "name": "otter to shark",
+      "meters": 273,
+      "steps": 8748,
+      "turns": 10
+    },
+    {
+      "name": "otter to manatee",
+      "meters": 334,
+      "steps": 10692,
+      "turns": 17
+    },
+    {
+      "name": "otter to dolphin",
+      "meters": 256,
+      "steps": 8201,
+      "turns": 8
+    },
+    {
+      "name": "otter to care",
+      "meters": 297,
+      "steps": 9497,
+      "turns": 13
+    },
+    {
+      "name": "otter to dshow",
+      "meters": 343,
+      "steps": 10979,
+      "turns": 15
+    },
+    {
+      "name": "otter to beluga",
+      "meters": 206,
+      "steps": 6602,
+      "turns": 8
+    },
+    {
+      "name": "otter to bshow",
+      "meters": 202,
+      "steps": 6457,
+      "turns": 12
+    },
+    {
+      "name": "otter to bear",
+      "meters": 115,
+      "steps": 3669,
+      "turns": 6
+    },
+    {
+      "name": "otter to penguin",
+      "meters": 70,
+      "steps": 2229,
+      "turns": 6
+    },
+    {
+      "name": "otter to ray",
+      "meters": 62,
+      "steps": 1997,
+      "turns": 5
+    },
+    {
+      "name": "otter to touch",
+      "meters": 92,
+      "steps": 2955,
+      "turns": 5
+    },
+    {
+      "name": "otter to walrus",
+      "meters": 131,
+      "steps": 4199,
+      "turns": 6
+    },
+    {
+      "name": "otter to lion",
+      "meters": 161,
+      "steps": 5154,
+      "turns": 9
+    },
+    {
+      "name": "otter to bird",
+      "meters": 215,
+      "steps": 6888,
+      "turns": 10
+    },
+    {
+      "name": "otter to lshow",
+      "meters": 213,
+      "steps": 6818,
+      "turns": 11
+    },
+    {
+      "name": "ray to entry",
+      "meters": 316,
+      "steps": 10121,
+      "turns": 6
+    },
+    {
+      "name": "ray to shark",
+      "meters": 306,
+      "steps": 9811,
+      "turns": 11
+    },
+    {
+      "name": "ray to manatee",
+      "meters": 305,
+      "steps": 9770,
+      "turns": 14
+    },
+    {
+      "name": "ray to dolphin",
+      "meters": 230,
+      "steps": 7374,
+      "turns": 6
+    },
+    {
+      "name": "ray to care",
+      "meters": 268,
+      "steps": 8585,
+      "turns": 10
+    },
+    {
+      "name": "ray to dshow",
+      "meters": 314,
+      "steps": 10069,
+      "turns": 12
+    },
+    {
+      "name": "ray to beluga",
+      "meters": 239,
+      "steps": 7654,
+      "turns": 8
+    },
+    {
+      "name": "ray to bshow",
+      "meters": 235,
+      "steps": 7519,
+      "turns": 9
+    },
+    {
+      "name": "ray to bear",
+      "meters": 148,
+      "steps": 4735,
+      "turns": 6
+    },
+    {
+      "name": "ray to penguin",
+      "meters": 103,
+      "steps": 3313,
+      "turns": 7
+    },
+    {
+      "name": "ray to otter",
+      "meters": 62,
+      "steps": 1982,
+      "turns": 6
+    },
+    {
+      "name": "ray to touch",
+      "meters": 64,
+      "steps": 2060,
+      "turns": 5
+    },
+    {
+      "name": "ray to walrus",
+      "meters": 102,
+      "steps": 3258,
+      "turns": 5
+    },
+    {
+      "name": "ray to lion",
+      "meters": 133,
+      "steps": 4248,
+      "turns": 5
+    },
+    {
+      "name": "ray to bird",
+      "meters": 189,
+      "steps": 6065,
+      "turns": 7
+    },
+    {
+      "name": "ray to lshow",
+      "meters": 184,
+      "steps": 5899,
+      "turns": 10
+    },
+    {
+      "name": "touch to entry",
+      "meters": 292,
+      "steps": 9340,
+      "turns": 5
+    },
+    {
+      "name": "touch to shark",
+      "meters": 332,
+      "steps": 10642,
+      "turns": 10
+    },
+    {
+      "name": "touch to manatee",
+      "meters": 279,
+      "steps": 8928,
+      "turns": 12
+    },
+    {
+      "name": "touch to dolphin",
+      "meters": 206,
+      "steps": 6606,
+      "turns": 5
+    },
+    {
+      "name": "touch to care",
+      "meters": 244,
+      "steps": 7798,
+      "turns": 9
+    },
+    {
+      "name": "touch to dshow",
+      "meters": 289,
+      "steps": 9240,
+      "turns": 10
+    },
+    {
+      "name": "touch to beluga",
+      "meters": 265,
+      "steps": 8500,
+      "turns": 8
+    },
+    {
+      "name": "touch to bshow",
+      "meters": 263,
+      "steps": 8432,
+      "turns": 8
+    },
+    {
+      "name": "touch to bear",
+      "meters": 176,
+      "steps": 5641,
+      "turns": 5
+    },
+    {
+      "name": "touch to penguin",
+      "meters": 132,
+      "steps": 4220,
+      "turns": 6
+    },
+    {
+      "name": "touch to otter",
+      "meters": 90,
+      "steps": 2893,
+      "turns": 7
+    },
+    {
+      "name": "touch to ray",
+      "meters": 63,
+      "steps": 2015,
+      "turns": 6
+    },
+    {
+      "name": "touch to walrus",
+      "meters": 72,
+      "steps": 2308,
+      "turns": 5
+    },
+    {
+      "name": "touch to lion",
+      "meters": 104,
+      "steps": 3328,
+      "turns": 5
+    },
+    {
+      "name": "touch to bird",
+      "meters": 164,
+      "steps": 5257,
+      "turns": 6
+    },
+    {
+      "name": "touch to lshow",
+      "meters": 154,
+      "steps": 4946,
+      "turns": 9
+    },
+    {
+      "name": "walrus to entry",
+      "meters": 266,
+      "steps": 8529,
+      "turns": 10
+    },
+    {
+      "name": "walrus to shark",
+      "meters": 369,
+      "steps": 11828,
+      "turns": 12
+    },
+    {
+      "name": "walrus to manatee",
+      "meters": 265,
+      "steps": 8473,
+      "turns": 12
+    },
+    {
+      "name": "walrus to dolphin",
+      "meters": 193,
+      "steps": 6165,
+      "turns": 6
+    },
+    {
+      "name": "walrus to care",
+      "meters": 227,
+      "steps": 7257,
+      "turns": 9
+    },
+    {
+      "name": "walrus to dshow",
+      "meters": 274,
+      "steps": 8760,
+      "turns": 10
+    },
+    {
+      "name": "walrus to beluga",
+      "meters": 302,
+      "steps": 9668,
+      "turns": 10
+    },
+    {
+      "name": "walrus to bshow",
+      "meters": 300,
+      "steps": 9623,
+      "turns": 12
+    },
+    {
+      "name": "walrus to bear",
+      "meters": 214,
+      "steps": 6846,
+      "turns": 6
+    },
+    {
+      "name": "walrus to penguin",
+      "meters": 170,
+      "steps": 5441,
+      "turns": 6
+    },
+    {
+      "name": "walrus to otter",
+      "meters": 128,
+      "steps": 4114,
+      "turns": 9
+    },
+    {
+      "name": "walrus to ray",
+      "meters": 100,
+      "steps": 3206,
+      "turns": 7
+    },
+    {
+      "name": "walrus to touch",
+      "meters": 71,
+      "steps": 2288,
+      "turns": 6
+    },
+    {
+      "name": "walrus to lion",
+      "meters": 75,
+      "steps": 2417,
+      "turns": 5
+    },
+    {
+      "name": "walrus to bird",
+      "meters": 127,
+      "steps": 4063,
+      "turns": 5
+    },
+    {
+      "name": "walrus to lshow",
+      "meters": 124,
+      "steps": 3969,
+      "turns": 9
+    },
+    {
+      "name": "lion to entry",
+      "meters": 228,
+      "steps": 7309,
+      "turns": 10
+    },
+    {
+      "name": "lion to shark",
+      "meters": 399,
+      "steps": 12774,
+      "turns": 12
+    },
+    {
+      "name": "lion to manatee",
+      "meters": 250,
+      "steps": 8015,
+      "turns": 12
+    },
+    {
+      "name": "lion to dolphin",
+      "meters": 171,
+      "steps": 5462,
+      "turns": 5
+    },
+    {
+      "name": "lion to care",
+      "meters": 212,
+      "steps": 6799,
+      "turns": 10
+    },
+    {
+      "name": "lion to dshow",
+      "meters": 259,
+      "steps": 8302,
+      "turns": 10
+    },
+    {
+      "name": "lion to beluga",
+      "meters": 332,
+      "steps": 10614,
+      "turns": 10
+    },
+    {
+      "name": "lion to bshow",
+      "meters": 330,
+      "steps": 10582,
+      "turns": 13
+    },
+    {
+      "name": "lion to bear",
+      "meters": 244,
+      "steps": 7801,
+      "turns": 7
+    },
+    {
+      "name": "lion to penguin",
+      "meters": 200,
+      "steps": 6394,
+      "turns": 7
+    },
+    {
+      "name": "lion to otter",
+      "meters": 158,
+      "steps": 5066,
+      "turns": 9
+    },
+    {
+      "name": "lion to ray",
+      "meters": 130,
+      "steps": 4158,
+      "turns": 8
+    },
+    {
+      "name": "lion to touch",
+      "meters": 101,
+      "steps": 3240,
+      "turns": 6
+    },
+    {
+      "name": "lion to walrus",
+      "meters": 74,
+      "steps": 2387,
+      "turns": 7
+    },
+    {
+      "name": "lion to bird",
+      "meters": 89,
+      "steps": 2863,
+      "turns": 4
+    },
+    {
+      "name": "lion to lshow",
+      "meters": 130,
+      "steps": 4178,
+      "turns": 11
+    },
+    {
+      "name": "bird to entry",
+      "meters": 196,
+      "steps": 6270,
+      "turns": 4
+    },
+    {
+      "name": "bird to shark",
+      "meters": 449,
+      "steps": 14389,
+      "turns": 13
+    },
+    {
+      "name": "bird to manatee",
+      "meters": 261,
+      "steps": 8341,
+      "turns": 12
+    },
+    {
+      "name": "bird to dolphin",
+      "meters": 183,
+      "steps": 5860,
+      "turns": 6
+    },
+    {
+      "name": "bird to care",
+      "meters": 225,
+      "steps": 7190,
+      "turns": 8
+    },
+    {
+      "name": "bird to dshow",
+      "meters": 270,
+      "steps": 8653,
+      "turns": 10
+    },
+    {
+      "name": "bird to beluga",
+      "meters": 383,
+      "steps": 12247,
+      "turns": 12
+    },
+    {
+      "name": "bird to bshow",
+      "meters": 382,
+      "steps": 12230,
+      "turns": 11
+    },
+    {
+      "name": "bird to bear",
+      "meters": 295,
+      "steps": 9429,
+      "turns": 9
+    },
+    {
+      "name": "bird to penguin",
+      "meters": 251,
+      "steps": 8022,
+      "turns": 9
+    },
+    {
+      "name": "bird to otter",
+      "meters": 210,
+      "steps": 6716,
+      "turns": 10
+    },
+    {
+      "name": "bird to ray",
+      "meters": 182,
+      "steps": 5843,
+      "turns": 12
+    },
+    {
+      "name": "bird to touch",
+      "meters": 155,
+      "steps": 4963,
+      "turns": 8
+    },
+    {
+      "name": "bird to walrus",
+      "meters": 125,
+      "steps": 4004,
+      "turns": 9
+    },
+    {
+      "name": "bird to lion",
+      "meters": 88,
+      "steps": 2834,
+      "turns": 6
+    },
+    {
+      "name": "bird to lshow",
+      "meters": 183,
+      "steps": 5855,
+      "turns": 15
+    },
+    {
+      "name": "lshow to entry",
+      "meters": 321,
+      "steps": 10285,
+      "turns": 16
+    },
+    {
+      "name": "lshow to shark",
+      "meters": 450,
+      "steps": 14409,
+      "turns": 20
+    },
+    {
+      "name": "lshow to manatee",
+      "meters": 331,
+      "steps": 10588,
+      "turns": 18
+    },
+    {
+      "name": "lshow to dolphin",
+      "meters": 252,
+      "steps": 8071,
+      "turns": 10
+    },
+    {
+      "name": "lshow to care",
+      "meters": 294,
+      "steps": 9413,
+      "turns": 16
+    },
+    {
+      "name": "lshow to dshow",
+      "meters": 340,
+      "steps": 10890,
+      "turns": 18
+    },
+    {
+      "name": "lshow to beluga",
+      "meters": 383,
+      "steps": 12252,
+      "turns": 16
+    },
+    {
+      "name": "lshow to bshow",
+      "meters": 381,
+      "steps": 12213,
+      "turns": 15
+    },
+    {
+      "name": "lshow to bear",
+      "meters": 294,
+      "steps": 9415,
+      "turns": 13
+    },
+    {
+      "name": "lshow to penguin",
+      "meters": 251,
+      "steps": 8030,
+      "turns": 14
+    },
+    {
+      "name": "lshow to otter",
+      "meters": 210,
+      "steps": 6731,
+      "turns": 15
+    },
+    {
+      "name": "lshow to ray",
+      "meters": 183,
+      "steps": 5854,
+      "turns": 14
+    },
+    {
+      "name": "lshow to touch",
+      "meters": 153,
+      "steps": 4887,
+      "turns": 10
+    },
+    {
+      "name": "lshow to walrus",
+      "meters": 123,
+      "steps": 3941,
+      "turns": 11
+    },
+    {
+      "name": "lshow to lion",
+      "meters": 132,
+      "steps": 4224,
+      "turns": 13
+    },
+    {
+      "name": "lshow to bird",
+      "meters": 185,
+      "steps": 5916,
+      "turns": 10
+    },
+    {
+      "name": "enter shark",
+      "meters": 54,
+      "steps": 1728,
+      "turns": 0
+    },
+    {
+      "name": "exit shark",
+      "meters": 54,
+      "steps": 1728,
+      "turns": 0
+    },
+    {
+      "name": "enter manatee",
+      "meters": 22,
+      "steps": 717,
+      "turns": 0
+    },
+    {
+      "name": "exit manatee",
+      "meters": 22,
+      "steps": 717,
+      "turns": 0
+    },
+    {
+      "name": "enter dolphin",
+      "meters": 24,
+      "steps": 753,
+      "turns": 0
+    },
+    {
+      "name": "exit dolphin",
+      "meters": 24,
+      "steps": 753,
+      "turns": 0
+    },
+    {
+      "name": "enter care",
+      "meters": 20,
+      "steps": 653,
+      "turns": 0
+    },
+    {
+      "name": "exit care",
+      "meters": 20,
+      "steps": 653,
+      "turns": 0
+    },
+    {
+      "name": "enter dshow",
+      "meters": 23,
+      "steps": 724,
+      "turns": 0
+    },
+    {
+      "name": "exit dshow",
+      "meters": 23,
+      "steps": 724,
+      "turns": 0
+    },
+    {
+      "name": "enter beluga",
+      "meters": 22,
+      "steps": 717,
+      "turns": 0
+    },
+    {
+      "name": "exit beluga",
+      "meters": 22,
+      "steps": 717,
+      "turns": 0
+    },
+    {
+      "name": "enter bshow",
+      "meters": 23,
+      "steps": 724,
+      "turns": 0
+    },
+    {
+      "name": "exit bshow",
+      "meters": 23,
+      "steps": 724,
+      "turns": 0
+    },
+    {
+      "name": "enter bear",
+      "meters": 21,
+      "steps": 685,
+      "turns": 0
+    },
+    {
+      "name": "exit bear",
+      "meters": 21,
+      "steps": 685,
+      "turns": 0
+    },
+    {
+      "name": "enter penguin",
+      "meters": 22,
+      "steps": 717,
+      "turns": 0
+    },
+    {
+      "name": "exit penguin",
+      "meters": 22,
+      "steps": 717,
+      "turns": 0
+    },
+    {
+      "name": "enter otter",
+      "meters": 21,
+      "steps": 668,
+      "turns": 0
+    },
+    {
+      "name": "exit otter",
+      "meters": 21,
+      "steps": 668,
+      "turns": 0
+    },
+    {
+      "name": "enter ray",
+      "meters": 21,
+      "steps": 657,
+      "turns": 0
+    },
+    {
+      "name": "exit ray",
+      "meters": 21,
+      "steps": 657,
+      "turns": 0
+    },
+    {
+      "name": "enter touch",
+      "meters": 20,
+      "steps": 625,
+      "turns": 0
+    },
+    {
+      "name": "exit touch",
+      "meters": 20,
+      "steps": 625,
+      "turns": 0
+    },
+    {
+      "name": "enter walrus",
+      "meters": 20,
+      "steps": 653,
+      "turns": 0
+    },
+    {
+      "name": "exit walrus",
+      "meters": 20,
+      "steps": 653,
+      "turns": 0
+    },
+    {
+      "name": "enter lion",
+      "meters": 20,
+      "steps": 653,
+      "turns": 0
+    },
+    {
+      "name": "exit lion",
+      "meters": 20,
+      "steps": 653,
+      "turns": 0
+    },
+    {
+      "name": "enter bird",
+      "meters": 24,
+      "steps": 753,
+      "turns": 0
+    },
+    {
+      "name": "exit bird",
+      "meters": 24,
+      "steps": 753,
+      "turns": 0
+    },
+    {
+      "name": "enter lshow",
+      "meters": 23,
+      "steps": 724,
+      "turns": 0
+    },
+    {
+      "name": "exit lshow",
+      "meters": 23,
+      "steps": 724,
+      "turns": 0
+    }
+  ],
+  "visits": [
+    [
+      "shark",
+      "鲸鲨馆",
+      "鲸鲨 · 蝠鲼"
+    ],
+    [
+      "manatee",
+      "海牛馆",
+      "西非海牛 · 淡水鱼"
+    ],
+    [
+      "dolphin",
+      "海豚岛",
+      "宽吻海豚"
+    ],
+    [
+      "care",
+      "海豚保育中心",
+      "海豚母子"
+    ],
+    [
+      "dshow",
+      "海豚剧场",
+      "海豚群游"
+    ],
+    [
+      "beluga",
+      "白鲸馆",
+      "白鲸"
+    ],
+    [
+      "bshow",
+      "白鲸剧场",
+      "白鲸群游"
+    ],
+    [
+      "bear",
+      "北极熊馆",
+      "北极熊 · 北极狐"
+    ],
+    [
+      "penguin",
+      "企鹅馆",
+      "帝企鹅 · 阿德利企鹅"
+    ],
+    [
+      "otter",
+      "水獭之家",
+      "亚洲小爪水獭"
+    ],
+    [
+      "ray",
+      "鳐鱼池",
+      "鳐鱼"
+    ],
+    [
+      "touch",
+      "触摸池",
+      "海星 · 海胆"
+    ],
+    [
+      "walrus",
+      "海象岛",
+      "海象"
+    ],
+    [
+      "lion",
+      "海狮港湾",
+      "海狮"
+    ],
+    [
+      "bird",
+      "海鸟世界",
+      "白鹈鹕"
+    ],
+    [
+      "lshow",
+      "海狮剧场",
+      "海狮"
+    ]
+  ],
+  "problems": [],
+  "worst": 23,
+  "mb": 126.70344638824463,
+  "tris": 4744896,
+  "elapsed": 2826.399999976158
+}

@@ -1,0 +1,160 @@
+{
+  "issues": [],
+  "supports": {
+    "palm": {
+      "count": 253,
+      "highestBase": -0.36,
+      "lowestTop": 6.108952975831926
+    },
+    "tree": {
+      "count": 617,
+      "highestBase": -0.35,
+      "lowestTop": 1.4159817530256695
+    },
+    "grove": {
+      "count": 459,
+      "highestBase": -0.41,
+      "lowestTop": 2.956130225390661
+    },
+    "castle": {
+      "count": 1,
+      "highestBase": -0.6689999999999999,
+      "lowestTop": 0.229
+    },
+    "coaster": {
+      "count": 55,
+      "highestBase": -0.46,
+      "lowestTop": 1.12
+    },
+    "plinth": {
+      "count": 55,
+      "highestBase": -0.43,
+      "lowestTop": 0.115
+    },
+    "tower": {
+      "count": 2,
+      "highestBase": -0.43,
+      "lowestTop": 1.19
+    },
+    "trunk": {
+      "count": 4,
+      "highestBase": -0.49,
+      "lowestTop": 18
+    },
+    "flume": {
+      "count": 46,
+      "highestBase": -0.43,
+      "lowestTop": 4.03
+    },
+    "hut": {
+      "count": 11,
+      "highestBase": -0.6750732376981992,
+      "lowestTop": 0.36718904013826514
+    },
+    "step": {
+      "count": 11,
+      "highestBase": -0.6237808027653025,
+      "lowestTop": 0.08751776178107595
+    },
+    "carousel": {
+      "count": 2,
+      "highestBase": -0.61,
+      "lowestTop": 1.17
+    },
+    "carousel-step": {
+      "count": 8,
+      "highestBase": -0.53,
+      "lowestTop": 0.133
+    },
+    "jet": {
+      "count": 72,
+      "highestBase": -0.91,
+      "lowestTop": 0.04
+    }
+  },
+  "modes": {
+    "dolphin": [
+      0,
+      1
+    ],
+    "dshow": [
+      0,
+      1
+    ],
+    "care": [
+      0,
+      1
+    ],
+    "beluga": [
+      0,
+      1
+    ],
+    "manatee": [
+      0,
+      1
+    ],
+    "ray": [
+      0,
+      2
+    ]
+  },
+  "rays": {
+    "animals": 6,
+    "steps": 481,
+    "vertices": 22062,
+    "low": 0.4033995189821237,
+    "high": 0.8027078866498409,
+    "minGap": 0.8287215459549824,
+    "edge": 0.40692043802180905,
+    "bank": 0
+  },
+  "act": {
+    "steps": 1921,
+    "hold": 753,
+    "maxError": 1.1102230246251565e-16,
+    "maxStep": 0.05811628755583986,
+    "tosses": 8
+  },
+  "connections": {
+    "dolphin": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "care": [
+      true,
+      true,
+      true
+    ],
+    "dshow": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "lion": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "walrus": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "lshow": [
+      true,
+      true,
+      true
+    ]
+  },
+  "walk": {
+    "paths": 304,
+    "visits": 16,
+    "issues": []
+  }
+}
