@@ -21,7 +21,7 @@ function sunPool(){
  for(let i=0;i<out.length;i++)out[i]=255*sat((a[i]-1.4)/16);
  let t=new T.DataTexture(out,N,N,T.RedFormat);t.wrapS=t.wrapT=T.RepeatWrapping;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.generateMipmaps=true;t.needsUpdate=true;return t
 }
-uni('finishMap',makeFinish());uni('caus',sunPool());uni('floorTex',null);uni('floorPass',0);uni('floorMix',0);uni('floorVP',new T.Matrix4());
+uni('finishMap',seatLink?null:makeFinish());uni('caus',seatLink?null:sunPool());uni('floorTex',null);uni('floorPass',0);uni('floorMix',0);uni('floorVP',new T.Matrix4());
 const common=`
 uniform float clock,night,sunset,reflPass;
 uniform vec3 lit;
@@ -180,7 +180,7 @@ vec3 coating(vec3 c){
  return c/(1.+max(vec3(0.),c-.81)*.58);
 }
 void main(){
- if(reflPass>.5&&pos.y<-.435)discard;
+ if(reflPass>.5&&pos.y<(reflPass>1.5?.014:-.435))discard;
  if(floorPass>.5&&(col.w==17.||pos.y<.031||hall.x==3.&&(col.w==9.||pos.y<.604)))discard;
  vec3 n=normalize(norm)*(gl_FrontFacing?1.:-1.);
  vec3 eye=cameraPosition-pos;float dist=length(eye);eye/=max(.001,dist);
@@ -278,7 +278,19 @@ void main(){
   c*=.77+fb(w)*.32+grain*.106+v*.082;
   bump=.35;
  }
- if(k==15){bump=.038;gloss=123.;spec=.82;c*=.8+grain*.24;}
+ if(k==58){
+   vec2 cell=fract(uv*vec2(.281,.321));
+   float pane=step(.158,cell.x)*step(.21,cell.y)*step(cell.y,.85);
+   c=mix(c,vec3(.31,.45,.52)+.071*hash(floor(uv*vec2(.281,.321))),pane);
+   c+=night*pane*vec3(.92,.694,.43)*step(.49,hash(floor(uv*vec2(.281,.321))));
+  }
+  if(k==56||k==57){
+   // Coated box sections and polished running bands.
+   float alloy=k==57?1.:0.;
+   spec=.32+.48*alloy;gloss=67.+66.*alloy;bump=.028;
+   c*=.928+.068*grain+.052*t;
+  }
+  if(k==15){bump=.038;gloss=123.;spec=.82;c*=.8+grain*.24;}
  if(k==1||k==2||k==13){gloss=69.;spec=.53;bump=.075;}
  if(k==7||k==10)c*=.51+.46*t+.12*alt+.4*grain;
  float face=abs(n.y);
@@ -498,8 +510,21 @@ void main(){
  if(k==12&&hall.x==4.&&front<.0)day+=c*vec3(.126,.196,.224)+vec3(.029,.054,.062)*caustic;
  if(k==45||k==46||k==4)day+=c*vec3(.039,.144,.218)+vec3(.069,.159,.206)*fre;
  if(k==5&&pos.z>196.&&pos.z<306.&&abs(pos.x)<18.)day+=c*vec3(.32,.236,.16);
- if(k==25||k==26||k==7)day+=c*vec3(.264,.285,.103)*sh;
- if(k==1||k==15){
+ if(k==7||k==10){
+   vec2 v=pos.xz+pos.y*.42;
+   float rich=fb(v*.007)+.44*fb(v*.037)+.19*fb(v*.27);
+   day=mix(day,day*(.55+.61*rich)*vec3(.85,.932,.993),.92);
+   if(k==10)day+=vec3(.043,.051,.047)*smoothstep(70.,139.,pos.y);
+  }
+  if(k==25||k==26||k==7)day+=c*vec3(.264,.285,.103)*sh;
+ if(k==56||k==57){
+   vec3 refl=reflect(-eye,n);
+   float hi=smoothstep(-.22,.16,refl.y);
+   vec3 env=mix(vec3(.09,.11,.052),vec3(.57,.738,.89),hi);
+   day+=env*(.05+.266*fre+(k==57?.125:0.))*(.32+.68*sh);
+   day+=vec3(.18,.144,.08)*pow(sat(dot(refl,lit)),15.)*sh;
+  }
+  if(k==1||k==15){
   vec3 env=mix(vec3(.19,.147,.122),vec3(.61,.81,1.),smoothstep(-.3,.17,reflect(-eye,n).y));
   day+=env*((k==15?.41:.12)+.41*fre)*(.48+.58*sh);
  }
@@ -516,17 +541,19 @@ void main(){
  if(k==1)dusk+=vec3(.59,.34,.113);
  if(k==2||k==3||k==13||k==4||k==45||k==46)dusk=c*mix(vec3(.66,.74,1.51),vec3(.74,1.11,1.34),.5+.5*sin(pos.y*.21-clock));
  if(k==3){dusk=c*1.64;day=c*1.04;}
- if(k==9)dusk+=vec3(.052,.205,.291);
+ if(k==58)dusk+=c*vec3(.57,.62,.74);
+  if(k==56||k==57)dusk+=c*vec3(.28,.41,.52)*(.38+.61*sh);
+  if(k==9)dusk+=vec3(.052,.205,.291);
  vec3 color=mix(day,dusk,night);
  gl_FragColor=vec4(mist(coating(color),dist,pos.y)+.011*(random-.5),1.);
 }`;
 uni('sunMat',null);uni('aoMat',null);uni('shad',null);uni('occ',null);uni('led',null);uni('leaves',null);
 mat=shader(vertex,fragment);
 function bake(top){
- const dim=top?(lean?1024:1536):(lean?2048:3072),dist=top?400:900,span=top?330:309;
+ const dim=top?(lean?800:1536):(lean?1536:3072),dist=top?400:900,span=top?330:309;
  const rt=new T.WebGLRenderTarget(dim,dim,{format:T.RedFormat,depthTexture:new T.DepthTexture(dim,dim,T.UnsignedShortType)});
  const o=new T.OrthographicCamera(-span,span,span,-span,.1,dist);
- o.position.copy(top?V(0,300,.001):light.clone().multiplyScalar(435));o.lookAt(0,0,0);o.updateMatrixWorld();
+ o.position.copy(top?V(32,300,.001):light.clone().multiplyScalar(435).add(V(31,0,0)));o.lookAt(31,0,0);o.updateMatrixWorld();
  U[top?'occ':'shad'].value=rt.depthTexture;U[top?'aoMat':'sunMat'].value=new T.Matrix4().multiplyMatrices(o.projectionMatrix,o.matrixWorldInverse);
  let tmp=new T.Scene();tmp.add(land);tmp.overrideMaterial=new T.MeshBasicMaterial({side:T.DoubleSide});
  R.setRenderTarget(rt);R.render(tmp,o);scene.add(land);R.setRenderTarget(null);tmp.overrideMaterial.dispose()

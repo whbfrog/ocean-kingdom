@@ -54,7 +54,7 @@ function scoreChange(){
  let c=soundscape.ctx;
  if(!c)return;
  if(!song.mix){song.mix=c.createGain();song.mix.gain.value=0;song.mix.connect(c.destination)}
- const a=song.enabled&&!song.off.has(musicArea())&&!document.hidden?musicArea():null;
+ const a=song.enabled&&!song.off.has(musicArea())&&!document.hidden&&!ride.on?musicArea():null;
  song.mix.gain.setTargetAtTime(a?song.level/68:0,c.currentTime,.019);
  if(a===song.pending&&a)return;
  if(a===song.active?.id){song.pending=null;return}

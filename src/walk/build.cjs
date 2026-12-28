@@ -3,7 +3,7 @@ const read=name=>fs.readFileSync(name,'utf8'),part=(file,a,b)=>{let str=read('..
 const engine=part('core','(()=>{','const common=')
  .replace('47,1,.16,2600','68,1,.065,2100')
  .replace("light=V(-.56,.87,.35)","light=V(-.64,.91,.37)")
- .replace('const canvas=document.querySelector', "const lean=location.search.includes('lite')||(navigator.deviceMemory||8)<6;const canvas=document.querySelector")
+ .replace('const canvas=document.querySelector', "const seatLink=location.hash==='#ride'||location.search.includes('seatview');const lean=location.search.includes('lite')||(navigator.deviceMemory||8)<6;const canvas=document.querySelector")
  .replace("antialias:true","antialias:!lean")
  .replace("let ratio=rt/rb,key='c'+n+","let open=rb<.082&&rt<.086,ratio=rt/rb,key=(open?'o':'c')+n+")
  .replace('T.CylinderGeometry(ratio,1,1,n)','T.CylinderGeometry(ratio,1,1,n,1,open)')
@@ -28,6 +28,6 @@ const park=base.replace('[-5.5,45,-.8],[-2.1,55,-3],[3.5,66,-6],[6.3,69.5,-7]','
  .replace('4.91*smooth','3.63*smooth').replace('2.7*smooth','1.38*smooth')
  .replace('(.151+.125*j/9)','(.115+.142*j/9)').replace('.647+i*.023','.588+i*.026')
  .replace('pow(t,19)','pow(t,27)').replace('7+18.3*v','7+20*v').replace('46-11*pow','45-13*pow').replace('8+17.4*t','8+18*t').replace('46-11*pow','45-13*pow');
-const code=[read('../three.js'),engine,read('finishings.js'),read('surface.js'),park,...['plan','collide','botany','grounds','swim','wildlife','pinnipeds','sculpt','creatures','behavior','habitats','facade','rooms','guests','visitor','voices','music','soundtrack','encounter','controls','film'].map(k=>read(k+'.js'))].join('\n');
-const doc=read('layout.tpl').replace('<!--inline-->',()=>'<script>\n'+code.replace(/<\/script/gi,'<\\/script')+'\n})();\n</script>');
+const code=[read('../three.js'),engine,read('finishings.js'),read('surface.js'),park,...['wing-light','wing-track','wing-rail','wing-site','wing-valley','wing-train','wing-audio','wing-drive','plan','collide','botany','grounds','swim','wildlife','pinnipeds','sculpt','creatures','behavior','habitats','facade','rooms','guests','visitor','voices','music','soundtrack','encounter','controls','film'].map(k=>read(k+'.js'))].join('\n');
+const doc=read('layout.tpl').replace('<!--wing-style-->',()=>'<style>'+read('wing.css')+'</style>').replace('<!--wing-panel-->',()=>read('wing.tpl')).replace('<!--inline-->',()=>'<script>\n'+code.replace(/<\/script/gi,'<\\/script')+'\n})();\n</script>');
 fs.writeFileSync('../../index.html',doc);console.log(doc.length);

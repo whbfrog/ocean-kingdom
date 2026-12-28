@@ -1,0 +1,63 @@
+#board,#wingTools,#wingStrip,#platform,#telemetry,#wingShow{position:absolute;pointer-events:auto;border:1px solid #dbffff30;box-shadow:0 5px 24px #041f3133;backdrop-filter:blur(16px);background:rgba(8,32,43,.88);color:#f7fffe}
+#board{top:max(16px,env(safe-area-inset-top));left:max(17px,env(safe-area-inset-left));font-weight:600;font-size:13px;height:42px;border-radius:23px;padding:0 16px 0 12px;gap:9px}
+#board svg{color:#bcf7cd;width:25px;height:25px;stroke-width:1.55}
+#board:hover{background:#103f46}
+body.aboard #app>:not(#wings),.inRoom #board,body.mapView #board,body.dockOff #board{display:none}
+#wings{position:absolute;inset:0;pointer-events:none;font-variant-numeric:tabular-nums;--mint:#b8f6d8;--sky:#b4cfd4}
+#wings button{font-size:13px;line-height:1.2;border-radius:12px;height:37px;min-width:37px}
+#wings button:hover{background:#d0ffff2b}
+#wings svg{flex-shrink:0}
+#wingTools{display:flex;align-items:center;gap:2px;right:max(18px,env(safe-area-inset-right));top:max(17px,env(safe-area-inset-top));border-radius:18px;padding:4px}
+#wingTools #leaveWing{padding:0 12px 0 8px;font-weight:600}
+#wingTools #wingXR{padding:0 8px;color:var(--mint)}
+#seatNote{position:absolute;bottom:calc(87px + var(--gap));left:50%;transform:translateX(-50%);padding:7px 17px;border-radius:18px;background:#081f29d9;font-size:13px;color:var(--mint)}
+#wingShow{bottom:var(--gap);right:17px;opacity:.45}
+#platform{left:max(4.2vw,env(safe-area-inset-left));bottom:max(6.2vh,var(--gap));width:min(420px,92vw);max-height:calc(100dvh - 98px);overflow:auto;border-radius:25px;padding:25px 25px 19px;background:linear-gradient(145deg,#092e37ed,#071d29e6)}
+.wingHead,.wingFacts,.wingPrefs,.flightBody>div{display:flex;align-items:center;justify-content:space-between}
+.wingHead h2{font-size:28px;line-height:1.4;margin:4px 0 0;letter-spacing:1px}
+.wingHead small{font-size:12px;color:var(--mint);letter-spacing:1.6px}
+#profile svg{width:146px;height:62px;color:#bef5c8;stroke-width:1.65}
+.wingFacts{font-size:17px;margin:17px 0 22px;gap:4px}
+.wingFacts i{color:var(--sky);font-style:normal;font-size:11px;font-weight:400;display:block}
+#seats{display:grid;grid-template-columns:repeat(4,1fr);padding:3px;border-radius:14px;background:#07182285;gap:2px}
+#seats button{color:#e2eeee}
+#seats button[aria-pressed=true],#wingStrip #wingHold,#platform #launchWing{background:var(--mint);color:#0e3435;font-weight:700}
+#platform #launchWing{width:100%;height:47px;font-size:16px;border-radius:15px;gap:10px}
+#platform #launchWing:hover,#wingStrip #wingHold:hover{background:#edfff7}
+#launchWing svg,#wingHold svg{fill:currentColor;stroke-width:1}
+.wingPrefs{margin:9px 0 12px;color:#ddeadf}
+#platform .wingPrefs button{height:34px;gap:6px;font-size:12px}
+#wingPace svg{width:16px;height:16px}
+#wingPace{border:1px solid #c7ffff38;background:#e2ffff0e;padding:0 10px}
+#wingPace:hover{border-color:var(--mint)}
+#wingPace:after{content:"⇄";margin-left:4px;font-size:16px;color:var(--mint)}
+#steady:before{content:"";width:24px;height:14px;border-radius:8px;background:radial-gradient(circle at 7px 50%,#fff 4px,transparent 5px),#54727a}
+#steady[aria-pressed=true]:before{background:radial-gradient(circle at 17px 50%,#123437 4px,transparent 5px),var(--mint)}
+#wingHelp{font-size:11px;color:#bfd2d4;margin:12px 0 0;text-align:center}
+#telemetry{top:max(17px,env(safe-area-inset-top));left:max(18px,env(safe-area-inset-left));display:flex;gap:17px;align-items:center;border-radius:18px;padding:7px 16px;font-size:12px;color:#bde1d7;white-space:nowrap}
+#telemetry b{font-size:19px;color:white;margin-right:2px}
+#wingStrip{left:50%;transform:translateX(-50%);bottom:var(--gap);display:flex;align-items:center;gap:8px;border-radius:20px;width:min(518px,calc(100% - 32px));padding:8px 10px}
+.flightBody{flex:1;min-width:0;margin:0 6px}
+.flightBody strong{font-size:13px;font-weight:600;letter-spacing:.5px}
+#wingElapsed{font:12px/1.4 Consolas,monospace;color:var(--sky)}
+#progressWing{height:3px;overflow:hidden;border-radius:2px;background:#b6e7dc40;margin-top:7px}
+#progressWing b{height:100%;width:100%;background:var(--mint);transform-origin:left;transform:scaleX(0)}
+#wingSkip{color:var(--mint);padding:0 7px}
+#wingStrip svg{width:18px;height:18px}
+#wings.clearView>:not(#wingShow){display:none}
+@media(max-width:680px){
+ #board{height:38px;top:max(11px,env(safe-area-inset-top));left:11px;font-size:12px;padding:0 11px;gap:5px}
+ #board svg{width:21px;height:21px}#platform{left:50%;transform:translateX(-50%);bottom:var(--gap);padding:17px 15px 15px}
+ .wingHead h2{font-size:23px}#profile svg{width:108px;height:52px}#seats button{font-size:12px}
+ .wingFacts{margin:10px 0 13px}.wingPrefs{margin:4px 0 7px}#wingHelp{font-size:10px}
+ #wingTools{right:11px;top:max(11px,env(safe-area-inset-top))}#telemetry{top:calc(63px + env(safe-area-inset-top));right:11px;left:auto;background:#041a24ae;padding:4px 10px;gap:11px;font-size:10px}#telemetry b{font-size:14px}
+ #wingStrip{gap:2px;width:calc(100% - 14px);padding:8px 6px}#wingStrip button{font-size:12px;gap:3px;min-width:30px}
+ #wingElapsed{font-size:10px}.flightBody>div{flex-wrap:wrap}#wingSkip svg{display:none}
+}
+@media(max-height:520px) and (min-width:530px){
+ #platform{bottom:12px;left:13px;transform:none;max-height:calc(100dvh - 24px);padding:13px 16px;width:min(366px,53vw)}
+ .wingHead h2{font-size:21px;margin-top:0}.wingHead small{font-size:10px}#profile svg{height:42px;width:112px}
+ .wingFacts{margin:7px 0 10px;font-size:14px}.wingPrefs{margin:3px 0 5px}
+ #platform #launchWing{height:37px}#wingHelp{font-size:10px;margin-top:5px}#seats button{font-size:12px;height:31px}
+ #wingTools{right:9px;top:9px}#telemetry{top:9px;right:auto;left:10px}
+}

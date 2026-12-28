@@ -19,7 +19,7 @@ function registerVisitors(g){
 }
 function listen(){
  let a=soundscape;
- if(film||a.muted&&!song.enabled||window.lostScene)return;
+ if(film||a.muted&&!song.enabled&&!ride.on||window.lostScene)return;
  try{
   if(!a.ctx){
    const Audio=window.AudioContext||window.webkitAudioContext;

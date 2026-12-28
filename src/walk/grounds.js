@@ -1,4 +1,4 @@
-let mirror=new T.PerspectiveCamera(),mirrorRT=new T.WebGLRenderTarget(film?960:lean?352:576,film?540:lean?198:324);
+let mirror=new T.PerspectiveCamera(),mirrorRT=new T.WebGLRenderTarget(lean?296:film?960:576,lean?166:film?540:324);
 uni('refTex',mirrorRT.texture);uni('refVP',new T.Matrix4());
 const waterPlane=new T.Group();scene.add(waterPlane);
 function lake(){
@@ -36,7 +36,7 @@ function lake(){
  for(let i=0;i<190;i++){
   let a=bank(i/190,-11),b=bank((i+1)/190,-11);fence(a,b,0,1.06);
   if(i%4===1){let p=bank(i/190,-10.82);lamp(p.x,p.z)}
-  if(i%8===2){
+  if(!seatLink&&i%8===2){
    let p=bank(i/190,-7.41);
    plantBed(p.x,p.z,2.12,2.064);palm(p.x,p.z,r(8,13));block(p.x,p.z,2.65)
   }
@@ -45,11 +45,14 @@ function lake(){
  flush()
 }
 let reflectionCounter=0;
-function reflect(force=false){
+function reflect(force=false,pond=false){
  if(!force&&reflectionCounter++%3)return;
- waterPlane.visible=false;mirror.copy(cam);mirror.position.y=-cam.position.y-.88;let dir=cam.getWorldDirection(V());dir.y*=-1;mirror.lookAt(mirror.position.clone().add(dir));mirror.updateMatrixWorld();
+ waterPlane.visible=false;mirror.copy(cam);mirror.position.y=-cam.position.y+(pond?.026:-.88);
+ let dir=cam.getWorldDirection(V());dir.y*=-1;
+ mirror.up.set(0,1,0).applyQuaternion(cam.quaternion);mirror.up.y*=-1;mirror.up.negate();
+ mirror.lookAt(mirror.position.clone().add(dir));mirror.updateMatrixWorld();
  U.refVP.value.multiplyMatrices(mirror.projectionMatrix,mirror.matrixWorldInverse);
- U.reflPass.value=1;R.setRenderTarget(mirrorRT);R.render(scene,mirror);R.setRenderTarget(null);U.reflPass.value=0;
+ U.reflPass.value=pond?2:1;R.setRenderTarget(mirrorRT);R.render(scene,mirror);R.setRenderTarget(null);U.reflPass.value=0;
  waterPlane.visible=true
 }
 function avenues(){
@@ -213,10 +216,10 @@ function street(){
  for(let j=0;j<7;j++)ring(0,.007,316,3.5+j*.85,3.5+j*.85,.027,j%2?0x665b4b:0x369398,15,94);
  flush()
 }
-const lodges=[[-152,12],[-163,28],[144,193],[-61,238],[-99,232],[179,35],[176,71],[-135,-40],[-164,-56],[51,-171],[74,-161]];
+const lodges=[[-152,12],[-163,28],[144,193],[-61,238],[-99,232],[-135,-40],[-164,-56],[51,-171],[74,-161]];
 function greenery(){
  let clear=(x,z,w)=>{
-  if(abs(x)<80&&abs(z)<140||passable(x,z))return false;
+  if(abs(x)<80&&abs(z)<140||passable(x,z)||x>109&&z>-157&&z<104&&(!clearanceWing(x,z,10,-.25,16)||x>145||abs(z+93)<12))return false;
   for(let s of halls){let [a,b]=s.from(x,z);if(abs(a)<s.w/2+w+1&&b<4+w&&b>-(s.d+s.l+w))return false}
   if(x>28&&x<130&&z>191&&z<286||abs(x)<26&&z>180)return false;
   for(let i=0;i<6;i++)if(passable(x+w*cos(i*1.047),z+w*sin(i*1.047)))return false;

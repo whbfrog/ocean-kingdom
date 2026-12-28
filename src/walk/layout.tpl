@@ -123,22 +123,29 @@ header h2{font-size:19px;margin:0}header span{margin-right:auto;font-size:12px;c
 @media(max-width:680px){#musicBox{height:38px;font-size:12px;right:11px;top:max(11px,env(safe-area-inset-top))}#music{padding:0 10px 0 12px}#mixMenu{width:39px}#action{width:auto;min-width:35px;padding:0 4px;font-size:12px;flex-shrink:0}#here{min-width:68px}#here strong{white-space:nowrap}.dock #here>svg{width:14px}}
 @media(max-width:397px){#here>svg,.dock #full{display:none}#here strong{display:block;max-width:84px;white-space:normal}.dock .major{padding:0 7px}}
 @media(max-width:342px){#here{min-width:55px}.dock .major svg{display:none}}
-</style></head>
+</style><!--wing-style--></head>
 <body><canvas tabindex="0" aria-label="三维步行游园"></canvas>
 <div id="lost" role="alert" hidden><strong>三维画面已暂停</strong><span>图形内存不足或渲染中断</span><button id="restore">用省内存模式继续</button></div>
 <script>
 (function(){
  const ui=document.getElementById('lost'),c=document.querySelector('canvas');
+ let boardingPass=null,pending;
  function fallback(){
+  clearTimeout(pending);
   let q=new URL(location.href),s=window.walkState?.();q.search='?lite';
-  if(s)q.hash='at='+[s.x,s.z,s.heading,s.tilt].map(x=>x.toFixed(4)).join(',');
+  if(boardingPass){
+   q.hash='ride';q.searchParams.set('resume',boardingPass)
+  }else if(location.hash==='#ride'){
+   q.hash='ride';const memo=new URLSearchParams(location.search).get('resume');if(memo)q.searchParams.set('resume',memo)
+  }else if(s)q.hash='at='+[s.x,s.z,s.heading,s.tilt].map(x=>x.toFixed(4)).join(',');
   if(q.href===location.href)location.reload();else location.replace(q)
  }
  function pause(e){
-  if(location.search.includes('film'))return;
+  if(location.search.includes('film')||window.lostScene)return;
   window.lostScene=true;ui.hidden=false;
-  if(!location.search.includes('lite')){
-   ui.querySelector('span').textContent='正在以省内存模式恢复当前位置…';setTimeout(fallback,1200)
+  boardingPass=window.saveRide?.();
+  if(!location.search.includes('lite')||(boardingPass&&location.hash!=='#ride')){
+   ui.querySelector('span').textContent=boardingPass?'正在恢复座位和乘车进度…':'正在以省内存模式恢复当前位置…';pending=setTimeout(fallback,1200)
   }
  }
  c.addEventListener('webglcontextlost',pause);c.addEventListener('webglcontextcreationerror',pause);
@@ -147,6 +154,7 @@ header h2{font-size:19px;margin:0}header span{margin-right:auto;font-size:12px;c
 </script>
 <div id="boot"><b></b><b></b><b></b></div>
 <div id="app">
+<!--wing-panel-->
 <div id="musicBox">
 <button id="music" type="button" aria-pressed="true" aria-label="背景音乐"><svg viewBox="0 0 24 24"><path d="M9 17V6l12-3v11M9 10l12-3"/><ellipse cx="5.7" cy="17.8" rx="3.3" ry="2.75"/><ellipse cx="17.7" cy="14.8" rx="3.3" ry="2.75"/><path class="slash" d="M3 3l18 18"/></svg><span>音乐开启</span><b aria-hidden="true"><i></i><i></i><i></i><i></i></b></button>
 <button id="mixMenu" type="button" aria-label="分区配乐与音量" title="分区配乐与音量" aria-controls="mixPanel" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h3m5 0h8M4 17h8m5 0h3"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg></button>

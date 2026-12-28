@@ -1,5 +1,12 @@
 const $=s=>document.getElementById(s);
 const symbols={
+ coaster:'<path d="M2 18c4 0 5-14 10-14s5 13 10 13M2 21h20M7 21V12m5 9V7m5 14v-8M3 7l2 2 3-4-2-2Z"/>',
+ back:'<path d="M20 12H4l6-6M4 12l6 6"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/>',
+ chair:'<path d="M4 4a2 2 0 0 1 4-1l2 10h8l3 6H6L3 6Zm2 15v2m13-2v2"/>',
+ volume:'<path d="M4 9h4l5-4v14l-5-4H4Zm12 0q3 3 0 6m3-9q6 6 0 12"/>',
+ mute:'<path d="M4 9h4l5-4v14l-5-4H4Zm12 0 6 6m0-6-6 6"/>',
+ play:'<path d="m6 4 14 8-14 8Z"/>',pause:'<path d="M6 5h4v14H6Zm8 0h4v14h-4Z"/>',
+ replay:'<path d="M4 11a8 8 0 1 1 1 5m-1-5 5-1m-5 1-1-5"/>',skip:'<path d="m5 5 11 7-11 7Zm14 0v14"/>',
  map:'<path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16m6-14v16"/>',
  walk:'<circle cx="14" cy="4" r="1.9"/><path d="m5 12 2-3 5-2 3 4 4 1m-7-4-2 6 5 3 1 5M9 16l-1 3-4 2"/>',
  pin:'<path d="m3 10 18-7-7 18-2-8Z"/>',
@@ -37,8 +44,13 @@ function refreshMap(){
  for(let [w,p] of [[21,[...ringPath,ringPath[0]]],...boulevards])svg+=path(p,w,'#fffef5');
  svg+='<ellipse cx="0" cy="171" rx="12" ry="16" fill="#87ae88"/><text x="0" y="20" fill="#246976" text-anchor="middle" font-size="16" letter-spacing="2">横琴海</text>';
  for(let g of halls)svg+='<rect x="'+(-g.w/2)+'" y="'+(-g.d-g.l)+'" width="'+g.w+'" height="'+(g.d+g.l)+'" rx="6" fill="#acb9ab" transform="translate('+g.x+' '+g.z+') rotate('+(-g.a/DEG)+')"/>';
+ let rideSelected=query===rideSite;
+ const ribbon=wing.path.filter((p,i)=>i%18===0).map(p=>[p.x,p.z]);
+ svg+=path(ribbon,rideSelected?3.6:2.3,rideSelected?'#539b49':'#7caa7e','opacity=".83"');
+ $('park').setAttribute('viewBox',rideSelected?'-268 -245 623 604':'-268 -245 536 604');
+ $('quick').innerHTML=icon(rideSelected?'coaster':'pin')+(rideSelected?'上车选座':'直达门口');
  if(mapRoute)svg+=path(mapRoute,5.1,'#fff')+path(mapRoute,3.6,'#087665','stroke-dasharray="6 5"');
- const labels={entry:[50,296],shark:[0,-222],dolphin:[98,164],care:[157,85],manatee:[166,42],dshow:[199,128],bshow:[-163,-183],beluga:[-75,-180],bear:[-165,-64],penguin:[-164,-19],otter:[-168,25],ray:[-156,61],touch:[-60,83],walrus:[-123,111],lion:[-85,153],lshow:[-196,166],bird:[-107,208]};
+ const labels={coaster:[157,-135],entry:[50,296],shark:[0,-222],dolphin:[98,164],care:[157,85],manatee:[166,42],dshow:[199,128],bshow:[-163,-183],beluga:[-75,-180],bear:[-165,-64],penguin:[-164,-19],otter:[-168,25],ray:[-156,61],touch:[-60,83],walrus:[-123,111],lion:[-85,153],lshow:[-196,166],bird:[-107,208]};
  for(let g of sites){
   let [x,z]=labels[g.id],active=g===query,w=g.name.length*15.6+20;
   svg+='<g role="button" class="spot" aria-label="'+g.name+'" data-id="'+g.id+'">'+path([[x,z],[g.x,g.z]],1.6,'#49816f')+'<circle r="4.3" cx="'+g.x+'" cy="'+g.z+'" fill="'+(active?'#116556':'#64957d')+'"/><rect rx="10" x="'+(x-w*.5)+'" y="'+(z-12)+'" width="'+w+'" height="24" fill="'+(active?'#096a61':'#f8fffb')+'"/><text x="'+x+'" y="'+(z+5.3)+'" font-weight="600" text-anchor="middle" font-size="15.3" fill="'+(active?'#ffffff':'#264a49')+'">'+g.name+'</text></g>'
@@ -54,7 +66,7 @@ function mapSelect(e){
  if(el.matches('.spot'))$('catalog').querySelector('.active').scrollIntoView({block:'nearest'})
 }
 function openMap(show){
- model.keys.clear();model.joy=[0,0];model.map=show;
+ model.keys.clear();model.joy=[0,0];model.map=show;document.body.classList.toggle('mapView',show);
  $('sheet').hidden=$('shade').hidden=!show;
  if(show){
   stopVoices();let list=sites.map(g=>[g,distance2(where(),g.view)]);
@@ -141,6 +153,7 @@ function startFollow(p,g,exit=false){
  $('help').hidden=true;model.detail=false;syncPanel();return true
 }
 function quick(g){
+ if(g===rideSite){enterWing();return}
  resetFollow();position.set(g.gate[0],eyeHeight,g.gate[1]);yaw=-g.a;pitch=g===home?.255:g===shark?.54:g.type===4?.134:.237;zoom=1;model.selected=g;model.autoLevel=g===home?null:g;model.step=0;model.detail=true;model.collapsed=false;syncPanel()
 }
 function syncPanel(){
@@ -152,7 +165,7 @@ function syncPanel(){
   document.body.classList.toggle('inRoom',!!g)
  }
  let near=null,dist=1e5;
- for(let hall of halls){let d=hu(hall.x-position.x,hall.z-position.z);if(d<dist){near=hall;dist=d}}
+ for(let hall of [...halls,rideSite]){let d=hu(hall.x-position.x,hall.z-position.z);if(d<dist){near=hall;dist=d}}
  model.near=dist<(near===shark?32:18.9)?near:null;
  $('info').hidden=!g||model.collapsed||!model.detail;
  if(g)$('help').hidden=true;
@@ -160,11 +173,13 @@ function syncPanel(){
  let label=loc?loc.name+(g?'':'入口'):position.z>191?'海洋大街':position.z>138?'入口花园':position.z<-125?'海洋奇观':position.x>68?'东岸步道':position.x<-68?'西岸步道':'横琴海';
  $('here').querySelector('small').textContent=g?g.zone:'当前位置';
  $('here').querySelector('strong').textContent=label;
- $('action').textContent=g?(model.detail?'出馆':'介绍'):model.near?'进馆':position.z>145?'到湖边':'去鲸鲨馆';
+ $('action').textContent=model.near===rideSite?'上车':g?(model.detail?'出馆':'介绍'):model.near?'进馆':position.z>145?'到湖边':'去鲸鲨馆';
+ document.body.classList.toggle('dockOff',model.collapsed);
  $('musicBox').hidden=model.collapsed;$('nav').hidden=model.collapsed;$('unhide').hidden=!model.collapsed;
  if(model.follow)$('routeBar').hidden=model.collapsed
 }
 function action(){
+ if(model.near===rideSite){enterWing();return}
  if(model.current){
   if(!model.detail){model.detail=true;syncPanel()}
   else startFollow(model.current.gate,model.current,true)
@@ -228,7 +243,7 @@ function travel(dt){
   $('distance').textContent=Math.ceil(f.remaining)+' m';
   if(f.i>=f.path.length){
    let g=f.g;resetFollow();if(g)model.focus=[-g.a+(f.exit?PI:0),f.exit?0:g.id==='touch'?-.441:g.id==='ray'?-.261:g.id==='dolphin'?-.166:g===shark?.157:g.kind==='stage'?.048:g.type<4?.058:-.063];
-   model.detail=true;syncPanel();if(f.hello)greet(f.hello.a,f.hello.withSound);else if(!f.exit&&g&&(f.track||['dolphin','otter','ray','touch','bear','penguin','bird','walrus','lion','lshow','bshow','dshow'].includes(g.id)))trackStart()
+   model.detail=true;syncPanel();if(g===rideSite&&!f.exit){model.focus=[-g.a,.266];$('help').textContent='已到站台 · 点击上车选择座位';$('help').hidden=false;setTimeout(()=>$('help').hidden=true,4100);return}if(f.hello)greet(f.hello.a,f.hello.withSound);else if(!f.exit&&g&&(f.track||['dolphin','otter','ray','touch','bear','penguin','bird','walrus','lion','lshow','bshow','dshow'].includes(g.id)))trackStart()
   }
  }else if(model.target)trackUpdate(dt);
  else if(model.focus&&!model.free){
@@ -263,8 +278,8 @@ function connect(){
  $('stick').onpointerdown=e=>{$('stick').setPointerCapture(e.pointerId);ctrl=e.pointerId;joystick(e)};
  $('stick').onpointermove=e=>{if(ctrl===e.pointerId)joystick(e)};
  $('stick').onlostpointercapture=()=>{ctrl=null;model.joy=[0,0];$('stick').firstChild.style.transform=''};
- canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);old.set(e.pointerId,{x:e.clientX,y:e.clientY,total:0});pinch=0};
- canvas.onpointermove=e=>{
+ canvas.onpointerdown=e=>{if(ride.on)return;canvas.setPointerCapture(e.pointerId);old.set(e.pointerId,{x:e.clientX,y:e.clientY,total:0});pinch=0};
+ canvas.onpointermove=e=>{if(ride.on)return;
   let v=old.get(e.pointerId);if(!v)return;
   let dx=e.clientX-v.x,dy=e.clientY-v.y;v.total+=hu(dx,dy);v.x=e.clientX;v.y=e.clientY;
   if(old.size>1){
@@ -276,7 +291,7 @@ function connect(){
   model.autoLevel=null;model.free=2.7;model.focus=null;if(model.target)trackOff();
   yaw+=dx*.0042/zoom;pitch=clamp(pitch-dy*.0042/zoom,-1.34,1.46)
  };
- canvas.onpointerup=e=>{
+ canvas.onpointerup=e=>{if(ride.on)return;
   let p=old.get(e.pointerId);old.delete(e.pointerId);if(!p||p.total>5)return;
   let animal=pickCritter(model.current,e.clientX/innerWidth*2-1,1-2*e.clientY/innerHeight);
   if(animal){greet(animal);return}
@@ -293,9 +308,9 @@ function connect(){
  };
  canvas.onlostpointercapture=canvas.onpointercancel=e=>old.delete(e.pointerId);
  canvas.oncontextmenu=e=>e.preventDefault();
- canvas.onwheel=e=>{e.preventDefault();if(model.target)trackOff();zoom=clamp(zoom*Math.exp(-e.deltaY*.00123),.83,2.65)};
+ canvas.onwheel=e=>{e.preventDefault();if(ride.on)return;if(model.target)trackOff();zoom=clamp(zoom*Math.exp(-e.deltaY*.00123),.83,2.65)};
  window.addEventListener('keydown',e=>{
-  let k=e.code;if(e.ctrlKey||e.metaKey||e.altKey)return;
+  let k=e.code;if(ride.on||e.ctrlKey||e.metaKey||e.altKey)return;
   if(!$('mixPanel').hidden){
    if(k==='Escape'||k==='KeyM'){$('mixClose').click();if(k==='Escape')return}
    if(e.target===$('mixVolume')&&(/^Arrow/.test(k)||k==='Space'))return
@@ -332,17 +347,18 @@ if(!film){
    position.set(a[0],eyeHeight,a[1]);yaw=a[2];pitch=clamp(a[3],-1.34,1.46)
   }
  }
- connect();
+ connect();bindRide();
  let now=performance.now();
  function run(t){
   requestAnimationFrame(run);let delta=max(0,min(.14,(t-now)*.001));
   if(window.lostScene)return;
   if(document.hidden||model.map){now=t;return}
+  if(ride.on){now=t;if(!ride.xr)animateWing(t);return}
   if(delta<.014)return;now=t;
   travel(delta);tickTime+=delta;autoVoice(tickTime);
   draw(tickTime,position.x-leanOver,position.y+leanOver*.294+lookDown,position.z,yaw,pitch,clamp((cam.aspect<.85?83:66)/zoom,20,96),nite,dusk)
  }
- draw(0,position.x,position.y,position.z,yaw,pitch);
- $('boot').style.opacity='0';requestAnimationFrame(run)
+ if(!ride.on)draw(0,position.x,position.y,position.z,yaw,pitch);
+ $('boot').hidden=true;requestAnimationFrame(run)
 }
 window.walkState=()=>({x:position.x,y:position.y,z:position.z,heading:yaw,tilt:pitch,distance:model.travelled,guided:model.follow?.g?.id||!!model.follow,inside:model.current?.id,pass:passable(...where()),zoom,tracking:!!model.target,...window.probe()});

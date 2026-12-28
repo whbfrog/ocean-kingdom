@@ -12,62 +12,6 @@ function anchoredJets(x,z,r){
   let p=circ(x,0,z,r,r,j*TAU/18);footing('jet',p.x,p.z,.04,-.91,.18,.121,steel,15,7)
  }
 }
-function coaster(){
- const route=spline([[183,6,-87],[173,7,-65],[167,30,-23],[159,57,22],[151,60,34],[136,53,43],[120,16,34],[110,6,20],[98,12,-2],[94,31,-26],[85,34,-38],[80,25,-54],[86,9,-69],[106,6,-88],[122,15,-114],[135,26,-117],[145,21,-104],[143,7,-77],[126,9,-61],[106,11,-52],[94,14,-36],[103,9,-14],[126,7,1],[141,19,2],[151,24,-13],[151,17,-32],[136,10,-39],[120,15,-32],[119,28,-15],[134,30,-5],[152,22,-15],[167,10,-45],[194,7,-69],[206,6,-104],[186,6,-138],[143,6,-157],[117,6,-139],[127,6,-114],[155,6,-94]],true);
- let len=route.getLength(),n=660,green=0x69c428;
- function axis(t){
-  let u=(t%1+1)%1,p=route.getPointAt(u),d=route.getTangentAt(u),s=up.clone().cross(d).normalize();
-  let bend=route.getTangentAt((u+.009)%1).sub(route.getTangentAt((u+.991)%1)).dot(s);
-  let bank=-Math.atan(2.3*bend)+TAU*(smooth((u-.24)/.058)+smooth((u-.545)/.072));
-  s.applyAxisAngle(d,bank);let b=d.clone().cross(s);return {p,d,s,b,q:new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(s,b,d))}
- }
- coasterView=axis;
- let pt=(t,x,y)=>{let {p,s,b}=axis(t);return p.addScaledVector(s,x).addScaledVector(b,y)};
- for(let i of [-1,0,1]){
-  pipe(Array.from({length:n},(_,j)=>pt(j/n,i*.88,i?.42:-.25)),i?.121:.345,i?0xa8ed61:green,2,n,7,true)
- }
- for(let i=0;i<555;i++){
-  let t=i/555,{p,q}=axis(t);box(p.x,p.y,p.z,1.94,.64,.17,green,0,q)
- }
- for(let i=0;i<51;i++){
-  let t=i/51,{p,s,d}=axis(t);if(p.y<6)continue;
-  for(let j of p.y>27?[-1,1]:[0]){
-   let a=p.clone().addScaledVector(s,j*min(11,p.y*.22));a.y=.48;
-   beam(a,p,.52,0xffe4b4,0,.394,9);footing('coaster',a.x,a.z,1.12,-.46,1.012,.777,0xb7ada0);
-   footing('plinth',a.x,a.z,.115,-.43,1.32,1.26,0x837a70);
-   cyl(a.x,1.16,a.z,.76,.73,.103,0x757974,15,14);
-   for(let k=0;k<6;k++){let b=circ(a.x,1.247,a.z,.657,.657,k*TAU/6);cyl(b.x,b.y,b.z,.046,.046,.089,0x605e55,15,6)}
-  }
- }
- // Train bogies orient to the moving bank of the wing coaster.
- for(let j=0;j<7;j++)animated(0,0,0,()=>{
-  box(0,.96,0,5.7,.28,1.41,0xec4230);box(0,1.25,0,1.44,.46,1.27,gold);
-  for(let s of [-1,1]){
-   for(let i=0;i<7;i++){
-    let x=s*(1+i*.42);orb(x,.91-i*.043,-i*.055,.42,.25,1.34-i*.078,i<2?gold:i<5?coral:0x15549c,2,8)
-   }
-   for(let k of [1.84,2.64]){
-    box(s*k,1.36,-.36,.69,1.37,.31,deep);orb(s*k,1.71,.01,.32,.49,.31,gold);orb(s*k,2.18,0,.217,.24,.22,0x69321c)
-   }
-  }
- },(g,t)=>{let {p,q}=axis(.128+(t-13)*.024-j*2.49/len);g.position.copy(p);g.quaternion.copy(q)});
- for(let i=0;i<2;i++){
-  let x=131+i*21,z=11+i*7,h=36+i*13;
-  for(let j=-1;j<=1;j++){
-   if(j===0)footing('tower',x,z,1.19,-.43,2.67,1.67,0x80888b);
-   beam(V(x,.12,z),V(x+4.2*j,h,z+abs(j)*2),1.1,0x189863,0,.78);
-   for(let f=0;f<8;f++)orb(x+4.2*j+cos(f*2.4)*1.5,h+sin(f*2.4)*1.5,z+abs(j)*2,1.18,1.56,1.1,pick([gold,coral,turq]),2)
-  }
-  animated(x,1,z,()=>{cyl(0,0,0,4.8,4.8,1.24,coral,2,16);ring(0,1,0,4.2,4.2,.55,gold,2)},(g,t)=>{g.position.y=4+(h-9)*(.5+.5*sin(t*1.07+i))**.68})
- }
- for(let j=0;j<4;j++){
-  let x=119+j*6,z=-72+r(-6,6);footing('trunk',x,z,18,-.49,5,2,0x94542a,5,8);
-  for(let k=0;k<8;k++){
-   let p=circ(x,r(10,22),z,7,7,k*2.4);
-   beam(V(x,11,z),p,1.4,ochre,5,.34);stone(p.x,p.y,p.z,3,2.5,3,pick(trees),7)
-  }
- }
- flush()}
 function pool(x,z,rx,rz){
  grid(96,1,(u,v)=>circ(x,mix(-.63,1.24,v),z,rx+2,rz+2,TAU*u),0x877f72,18);
  ring(x,.97,z,rx+2,rz+2,.241,0xc4ad90,18,96);

@@ -2,9 +2,17 @@
 
 从水母天幕下出发，走到湖边，穿过鲸鲨馆的玻璃隧道。沿路可以探访 16 处动物展区与剧场，在池边跟看海豚母子，或坐在看台前看三只海狮接力顶球。
 
-**[下载离线游园网页](https://github.com/whbfrog/ocean-kingdom/releases/download/v1.0.0/ocean-kingdom.html)**　·　[下载 60 秒演示视频](https://github.com/whbfrog/ocean-kingdom/releases/download/v1.0.0/ocean-kingdom-1080p.mp4)　·　[操作说明](使用说明.md)
+**[下载离线游园网页](https://github.com/whbfrog/ocean-kingdom/raw/refs/heads/main/index.html)**　·　[原版游园演示](https://github.com/whbfrog/ocean-kingdom/releases/download/v1.0.0/ocean-kingdom-1080p.mp4)　·　[操作说明](使用说明.md)
 
 ![海洋大街、鲸鲨馆、动物近景与夜间水幕](预览.jpg)
+
+## 新增鹦鹉过山车
+
+按 **R** 或打开 **场馆地图 → 鹦鹉过山车 → 上车选座**。也可以步行到站台入口。选前排左翼、前排右翼、末排外侧或车头机位，点 **发车**，标准圈约两分钟。按 **J** 直达坡顶，拖动环顾，空格暂停，按 **M** 下车回地图。
+
+![车头视角越过提升坡](过山车预览.jpg)
+
+[乘车说明与重建依据](过山车说明.md)　·　[标准画面](标准画面对照.jpg)　·　[轻量画面](轻量画面对照.jpg)
 
 ## 开始游园
 
